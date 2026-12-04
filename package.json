@@ -1,0 +1,17 @@
+{
+  "name": "versos-ia",
+  "version": "1.0.0",
+  "description": "Generador de versos literarios y audio para mundos imaginarios.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --check src/index.js && node --check src/mundo.js && node --check src/verso.js && node --check src/voz.js"
+  },
+  "keywords": ["versos", "ia", "node", "audio"],
+  "author": "Usuario",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "object-hash": "^3.0.0"
+  }
+}
