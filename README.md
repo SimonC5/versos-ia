@@ -16,16 +16,16 @@ Programa de consola que crea un identificador estable para un mundo imaginario, 
 3. Completa las claves y revisa los modelos según el proveedor elegido.
 4. Ejecuta el programa con 5 argumentos.
 
-Para usar NVIDIA como proveedor de texto y Groq como proveedor de voz, configura:
+Para usar NVIDIA tanto para texto como para voz, configura:
 
 ```env
-TEXTO_API_KEY=nvapi-tu_clave
+TEXTO_API_KEY=nvapi-tu_clave_nvidia
 TEXTO_URL=https://integrate.api.nvidia.com/v1/chat/completions
 TEXTO_MODELO=nvidia/nemotron-3.5-lightning-30b-a3b
-VOZ_API_KEY=gsk_tu_clave_groq
-VOZ_URL=https://api.groq.com/openai/v1/audio/speech
-VOZ_MODELO=canopylabs/orpheus-v1-english
-VOZ_NOMBRE=hannah
+VOZ_API_KEY=nvapi-tu_clave_nvidia
+VOZ_URL=https://877104f7-e885-42b9-8de8-f6e4c6303969.invocation.api.nvcf.nvidia.com/v1/audio/synthesize
+VOZ_NOMBRE=Magpie-Multilingual.EN-US.Aria
+VOZ_IDIOMA=en-US
 VERSO_IDIOMA=English
 ```
 
@@ -34,7 +34,7 @@ npm start -- "Una tormenta eléctrica amenaza la ciudad flotante" "Aerópolis, u
 ```
 
 El idioma de `VERSO_IDIOMA` debe coincidir con la voz configurada en `VOZ_NOMBRE`.
-`TEXTO_API_KEY` debe corresponder a NVIDIA y `VOZ_API_KEY` a Groq mientras `VOZ_URL` sea `https://api.groq.com/openai/v1/audio/speech`.
+Configura claves NVIDIA válidas en `TEXTO_API_KEY` y `VOZ_API_KEY`; pueden ser iguales o distintas si tienen acceso a ambos servicios. La voz se genera con Magpie TTS Multilingual mediante la API NVCF.
 
 ## Errores que se pueden comprobar
 

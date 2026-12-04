@@ -7,8 +7,17 @@ async function generarVoz(verso) {
     throw new Error('Falta configurar VOZ_API_KEY o VOZ_URL en el archivo .env.');
   }
 
+  const cabeceras = { Authorization: `Bearer ${apiKey}` };
   let cuerpo;
-  if (url.includes('api.cloudflare.com')) {
+  if (url.includes('.invocation.api.nvcf.nvidia.com')) {
+    cuerpo = new FormData();
+    cuerpo.set('text', verso);
+    cuerpo.set('language', process.env.VOZ_IDIOMA || 'en-US');
+    cuerpo.set('voice', process.env.VOZ_NOMBRE || 'Magpie-Multilingual.EN-US.Aria');
+    cuerpo.set('encoding', 'LINEAR_PCM');
+    cuerpo.set('sample_rate_hz', '22050');
+  } else if (url.includes('api.cloudflare.com')) {
+    cabeceras['Content-Type'] = 'application/json';
     cuerpo = {
       text: verso,
       speaker: process.env.VOZ_NOMBRE || 'aquila',
@@ -16,6 +25,7 @@ async function generarVoz(verso) {
       container: 'wav'
     };
   } else {
+    cabeceras['Content-Type'] = 'application/json';
     cuerpo = {
       model: process.env.VOZ_MODELO,
       input: verso,
@@ -26,11 +36,8 @@ async function generarVoz(verso) {
 
   const respuesta = await fetch(url, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`
-    },
-    body: JSON.stringify(cuerpo),
+    headers: cabeceras,
+    body: cuerpo instanceof FormData ? cuerpo : JSON.stringify(cuerpo),
     signal: AbortSignal.timeout(60000)
   });
 
