@@ -21,7 +21,7 @@ Para usar NVIDIA como proveedor de texto y Groq como proveedor de voz, configura
 ```env
 TEXTO_API_KEY=nvapi-tu_clave
 TEXTO_URL=https://integrate.api.nvidia.com/v1/chat/completions
-TEXTO_MODELO=openai/gpt-oss-20b
+TEXTO_MODELO=nvidia/nemotron-3.5-lightning-30b-a3b
 VOZ_API_KEY=gsk_tu_clave_groq
 VOZ_URL=https://api.groq.com/openai/v1/audio/speech
 VOZ_MODELO=canopylabs/orpheus-v1-english
@@ -34,6 +34,7 @@ npm start -- "Una tormenta eléctrica amenaza la ciudad flotante" "Aerópolis, u
 ```
 
 El idioma de `VERSO_IDIOMA` debe coincidir con la voz configurada en `VOZ_NOMBRE`.
+`TEXTO_API_KEY` debe corresponder a NVIDIA y `VOZ_API_KEY` a Groq mientras `VOZ_URL` sea `https://api.groq.com/openai/v1/audio/speech`.
 
 ## Errores que se pueden comprobar
 

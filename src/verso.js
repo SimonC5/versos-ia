@@ -32,7 +32,7 @@ async function escribirVerso(mundo) {
         { role: 'user', content: JSON.stringify(mundo) }
       ]
     }),
-    signal: AbortSignal.timeout(30000)
+    signal: AbortSignal.timeout(90000)
   });
 
   if (!respuesta.ok) {
