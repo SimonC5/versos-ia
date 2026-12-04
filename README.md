@@ -16,11 +16,57 @@ Programa de consola que crea un identificador estable para un mundo imaginario, 
 3. Completa las claves y revisa los modelos según el proveedor elegido.
 4. Ejecuta el programa con 5 argumentos.
 
+Para usar NVIDIA como proveedor de texto y Groq como proveedor de voz, configura:
+
+```env
+TEXTO_API_KEY=nvapi-tu_clave
+TEXTO_URL=https://integrate.api.nvidia.com/v1/chat/completions
+TEXTO_MODELO=openai/gpt-oss-20b
+VOZ_API_KEY=gsk_tu_clave_groq
+VOZ_URL=https://api.groq.com/openai/v1/audio/speech
+VOZ_MODELO=canopylabs/orpheus-v1-english
+VOZ_NOMBRE=hannah
+VERSO_IDIOMA=English
+```
+
 ```bash
 npm start -- "Una tormenta eléctrica amenaza la ciudad flotante" "Aerópolis, un archipiélago de islas que flotan sobre las nubes" nostalgia miedo esperanza
 ```
 
 El idioma de `VERSO_IDIOMA` debe coincidir con la voz configurada en `VOZ_NOMBRE`.
+
+## Errores que se pueden comprobar
+
+Estos ejemplos ejercitan tres validaciones locales sin llamar a las API:
+
+```bash
+npm start
+# Error: Debes indicar la situación, el mundo y 3 sentimientos.
+
+npm start -- "Una tormenta" "Aerópolis" nostalgia miedo NOSTALGIA
+# Error: Los 3 sentimientos deben ser distintos.
+
+npm start -- "   " "Aerópolis" nostalgia miedo esperanza
+# Error: Ningún argumento puede estar vacío ni contener solo espacios.
+```
+
+El primer error indica que faltan argumentos; el segundo detecta sentimientos repetidos aunque cambie el uso de mayúsculas; el tercero evita guardar datos incompletos. Los tres se validan antes de cualquier petición externa.
+
+## Reutilización y archivos
+
+Repite exactamente el mismo comando para comprobar que el programa informa que el verso y el audio ya existen. El identificador se basa en los argumentos, no en la fecha. Para cada mundo se generan `data/mundo_<id>.json`, `versos/mundo_<id>.txt` y `audios/mundo_<id>.wav`.
+
+En Windows, abre `audios/` en el Explorador y activa la columna **Duración** desde **Ver > Detalles > Elegir columnas**. Captura el Explorador mostrando los dos WAV, su tamaño y su duración, además de las salidas de consola de la primera y segunda ejecución.
+
+## Publicación en seco
+
+`npm publish --dry-run` no publica el paquete, pero sí calcula qué archivos se incluirían. Para probar ambos casos sin alterar este repositorio ni exponer credenciales, haz la comprobación en una copia temporal que contenga `package.json`, `README.md`, `PROMPT.md`, `src/` y un `.env` con un valor ficticio:
+
+1. Ejecuta `npm publish --dry-run` con una copia de `.gitignore`; confirma que `.env` no aparece.
+2. En esa copia temporal, renombra `.gitignore` y repite el comando; confirma que el `.env` ficticio aparece en el listado.
+3. Borra la copia temporal al terminar. Nunca retires el `.gitignore` del repositorio de trabajo ni uses una clave real para esta prueba.
+
+Comprueba también `git ls-files`: `.env` no debe aparecer. `.env.example` sí puede estar versionado porque solo contiene valores de ejemplo.
 
 ## Reflexiones
 
